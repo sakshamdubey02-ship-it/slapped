@@ -81,6 +81,75 @@
       line-height: 1.5;
     }
 
+    /* ---------- Confession Cards ---------- */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: #141414;
+      border: 0.5px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: #737373;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-quote {
+      font-style: italic;
+      font-size: 15px;
+      color: #e5e5e5;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .verdict {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .verdict .emoji {
+      font-size: 11px;
+      letter-spacing: 0;
+      margin-left: 2px;
+    }
+
+    .verdict--slap {
+      background: #501313;
+      color: #F09595;
+    }
+
+    .verdict--double {
+      background: #4a1b0c;
+      color: #F0997B;
+    }
+
+    .verdict--pat {
+      background: #27500A;
+      color: #C0DD97;
+    }
+
+    .card-roast {
+      font-size: 14px;
+      color: #b5b5b5;
+      line-height: 1.5;
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       .container {
@@ -113,6 +182,29 @@
       <div class="pill">2,847 WAITING IN LINE</div>
       <h1>Confess.<br>Get judged.<br>Get slapped.</h1>
       <p class="sub">You get one slap for not being able to figure out what this does.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card-label">Confession #4,291</div>
+        <p class="card-quote">"I ate my colleague's lunch from the office fridge."</p>
+        <div class="verdict verdict--slap">Slap <span class="emoji">👋</span></div>
+        <p class="card-roast">That wasn't lunch, that was someone's reason to survive the 3pm meeting. Somewhere a grown adult is doing the saddest detective work of their life.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Confession #4,287</div>
+        <p class="card-quote">"I lied to my girlfriend about where I was."</p>
+        <div class="verdict verdict--double">Double Slap <span class="emoji">👋👋</span></div>
+        <p class="card-roast">One from me. One she's saving up for when she finds out — and she will. You're not a mastermind, you're a man who said 'nothing, just tired' three times in a row.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Confession #4,281</div>
+        <p class="card-quote">"I smoked a cigarette when I swore I wouldn't."</p>
+        <div class="verdict verdict--pat">Pat <span class="emoji">🫳</span></div>
+        <p class="card-roast">You already slapped yourself with every drag. The guilt is doing my job for me. Drink water, touch grass, don't make me write a sequel tomorrow.</p>
+      </article>
     </section>
   </div>
 </body>
