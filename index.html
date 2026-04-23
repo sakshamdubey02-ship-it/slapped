@@ -222,6 +222,46 @@
       color: #737373;
     }
 
+    .waitlist-error {
+      font-size: 13px;
+      color: #F09595;
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .waitlist-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .waitlist-success {
+      margin-top: 0.5rem;
+    }
+
+    .verdict-success {
+      display: inline-block;
+      background: #27500A;
+      color: #C0DD97;
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .verdict-success .emoji {
+      font-size: 12px;
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+
+    .success-message {
+      font-size: 15px;
+      color: #e5e5e5;
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       .container {
@@ -284,10 +324,68 @@
       <p class="waitlist-sub">First 1,000 get early access. Don't be a coward.</p>
       <form class="waitlist-form" id="waitlist-form" novalidate>
         <input type="email" class="waitlist-input" id="waitlist-email" placeholder="your@email.com" required>
-        <button type="submit" class="waitlist-button">Get slapped early →</button>
+        <button type="submit" class="waitlist-button" id="waitlist-button">Get slapped early →</button>
       </form>
-      <p class="waitlist-fine">No spam. Just occasional verdicts.</p>
+      <p class="waitlist-error" id="waitlist-error" hidden>Something broke. Try again.</p>
+      <p class="waitlist-fine" id="waitlist-fine">No spam. Just occasional verdicts.</p>
+
+      <div class="waitlist-success" id="waitlist-success" hidden>
+        <div class="verdict-success">Verdict: You're In <span class="emoji">👋</span></div>
+        <p class="success-message">Check your email. Don't make me slap you twice.</p>
+      </div>
     </section>
   </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      var input = document.getElementById('waitlist-email');
+      var button = document.getElementById('waitlist-button');
+      var errorEl = document.getElementById('waitlist-error');
+      var fineEl = document.getElementById('waitlist-fine');
+      var successEl = document.getElementById('waitlist-success');
+
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorEl.hidden = true;
+
+        var email = input.value.trim();
+
+        if (!emailPattern.test(email)) {
+          errorEl.textContent = "That doesn't look like an email.";
+          errorEl.hidden = false;
+          return;
+        }
+
+        var originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = 'judging...';
+
+        try {
+          var response = await fetch('https://formspree.io/f/maqalvrq', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ email: email })
+          });
+
+          if (!response.ok) throw new Error('submission failed');
+
+          form.hidden = true;
+          fineEl.hidden = true;
+          successEl.hidden = false;
+        } catch (err) {
+          errorEl.textContent = 'Something broke. Try again.';
+          errorEl.hidden = false;
+          button.disabled = false;
+          button.textContent = originalText;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
