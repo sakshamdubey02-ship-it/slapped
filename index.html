@@ -150,6 +150,78 @@
       line-height: 1.5;
     }
 
+    /* ---------- Waitlist ---------- */
+    .waitlist {
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .waitlist h2 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .waitlist-sub {
+      font-size: 14px;
+      color: #a3a3a3;
+      margin-bottom: 1.5rem;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 8px;
+      max-width: 440px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .waitlist-input {
+      flex: 1;
+      min-width: 0;
+      background: #141414;
+      border: 0.5px solid #2a2a2a;
+      color: #ffffff;
+      padding: 0 16px;
+      height: 44px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .waitlist-input::placeholder {
+      color: #737373;
+    }
+
+    .waitlist-input:focus {
+      border-color: #4a4a4a;
+    }
+
+    .waitlist-button {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: none;
+      padding: 0 20px;
+      height: 44px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .waitlist-button:hover {
+      background: #e5e5e5;
+    }
+
+    .waitlist-fine {
+      font-size: 12px;
+      color: #737373;
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       .container {
@@ -205,6 +277,16 @@
         <div class="verdict verdict--pat">Pat <span class="emoji">🫳</span></div>
         <p class="card-roast">You already slapped yourself with every drag. The guilt is doing my job for me. Drink water, touch grass, don't make me write a sequel tomorrow.</p>
       </article>
+    </section>
+
+    <section class="waitlist">
+      <h2>Join the waitlist</h2>
+      <p class="waitlist-sub">First 1,000 get early access. Don't be a coward.</p>
+      <form class="waitlist-form" id="waitlist-form" novalidate>
+        <input type="email" class="waitlist-input" id="waitlist-email" placeholder="your@email.com" required>
+        <button type="submit" class="waitlist-button">Get slapped early →</button>
+      </form>
+      <p class="waitlist-fine">No spam. Just occasional verdicts.</p>
     </section>
   </div>
 </body>
