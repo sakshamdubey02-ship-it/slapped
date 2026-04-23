@@ -266,6 +266,32 @@
       color: #e5e5e5;
     }
 
+    /* ---------- Stats Footer ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 0.5px solid #1f1f1f;
+      padding-top: 2rem;
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #737373;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
       .container {
@@ -338,6 +364,21 @@
         <p class="success-message">Check your email. Don't make me slap you twice.</p>
       </div>
     </section>
+
+    <footer class="stats">
+      <div>
+        <div class="stat-number">2,847</div>
+        <div class="stat-label">Waiting</div>
+      </div>
+      <div>
+        <div class="stat-number">4,291</div>
+        <div class="stat-label">Confessed</div>
+      </div>
+      <div>
+        <div class="stat-number">3,106</div>
+        <div class="stat-label">Slapped</div>
+      </div>
+    </footer>
   </div>
 
   <script>
