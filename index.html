@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Should You Get Slapped</title>
+  <title>Slapped</title>
   <meta name="description" content="Confess what you did. Get judged. Get slapped.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%8B</text></svg>">
   <style>
@@ -49,6 +49,21 @@
     .status {
       font-size: 12px;
       color: #888888;
+    }
+
+    /* ---------- Screens ---------- */
+    .screen {
+      display: none;
+    }
+
+    .screen.is-active {
+      display: block;
+      animation: fadeIn 300ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* ---------- Hero ---------- */
@@ -221,6 +236,11 @@
       background: #e5e5e5;
     }
 
+    .waitlist-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .waitlist-fine {
       font-size: 12px;
       color: #737373;
@@ -233,37 +253,216 @@
       margin-bottom: 0.75rem;
     }
 
-    .waitlist-button:disabled {
+    /* ---------- Confession Input (Screen 2) ---------- */
+    .confess {
+      text-align: center;
+    }
+
+    .confess h2 {
+      font-size: 40px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .confess-sub {
+      font-size: 16px;
+      color: #a3a3a3;
+      margin-bottom: 2rem;
+    }
+
+    .confess-form {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .confess-textarea {
+      width: 100%;
+      min-height: 160px;
+      background: #141414;
+      border: 0.5px solid #2a2a2a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 15px;
+      font-family: inherit;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+    }
+
+    .confess-textarea::placeholder {
+      color: #737373;
+    }
+
+    .confess-textarea:focus {
+      border-color: #4a4a4a;
+    }
+
+    .confess-counter {
+      font-size: 12px;
+      color: #737373;
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+
+    .confess-counter.is-over {
+      color: #F09595;
+    }
+
+    .confess-button {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: none;
+      padding: 0 20px;
+      height: 44px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .confess-button:hover {
+      background: #e5e5e5;
+    }
+
+    .confess-button:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .waitlist-success {
-      margin-top: 0.5rem;
+    .confess-fine {
+      font-size: 12px;
+      color: #737373;
+      text-align: center;
+      margin-top: 0.75rem;
     }
 
-    .verdict-success {
+    .confess-error {
+      font-size: 13px;
+      color: #F09595;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    .confess-dots {
+      font-size: 14px;
+      color: #737373;
+      text-align: center;
+      margin-top: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-height: 1.5em;
+    }
+
+    /* ---------- Verdict Display (Screen 3) ---------- */
+    .verdict-display {
+      text-align: center;
+    }
+
+    .verdict-big {
       display: inline-block;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .verdict-big--pat {
       background: #27500A;
       color: #C0DD97;
-      border-radius: 4px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
     }
 
-    .verdict-success .emoji {
-      font-size: 12px;
-      margin-left: 4px;
-      letter-spacing: 0;
+    .verdict-big--light-slap {
+      background: #3a1818;
+      color: #f5b5b5;
     }
 
-    .success-message {
-      font-size: 15px;
+    .verdict-big--slap {
+      background: #501313;
+      color: #F09595;
+    }
+
+    .verdict-big--double-slap {
+      background: #4a1b0c;
+      color: #F0997B;
+    }
+
+    .verdict-big--wall-of-slaps {
+      background: #8b0000;
+      color: #ffffff;
+      border: 2px solid #000000;
+    }
+
+    .verdict-big--care {
+      background: #1a2e3a;
+      color: #9dc9e5;
+    }
+
+    .verdict-roast {
+      font-size: 17px;
       color: #e5e5e5;
+      line-height: 1.5;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .verdict-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: none;
+      padding: 0 20px;
+      height: 44px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #e5e5e5;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 0.5px solid #2a2a2a;
+      padding: 0 20px;
+      height: 44px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: #4a4a4a;
+    }
+
+    .share-toast {
+      font-size: 12px;
+      color: #a3a3a3;
+      text-align: center;
+      margin-top: 0.75rem;
+      min-height: 1em;
     }
 
     /* ---------- Stats Footer ---------- */
@@ -310,6 +509,15 @@
       .hero .sub {
         font-size: 16px;
       }
+
+      .confess h2 {
+        font-size: 30px;
+      }
+
+      .verdict-big {
+        font-size: 18px;
+        padding: 12px 22px;
+      }
     }
   </style>
 </head>
@@ -317,51 +525,92 @@
   <div class="container">
     <header class="header">
       <div class="brand">👋 slapped</div>
-      <div class="status">verdict pending</div>
+      <div class="status" id="status">verdict pending</div>
     </header>
 
-    <section class="hero">
-      <div class="pill">2,847 WAITING IN LINE</div>
-      <h1>Confess.<br>Get judged.<br>Get slapped.</h1>
-      <p class="sub">You get one slap for not being able to figure out what this does.</p>
+    <!-- ============================================================
+         SCREEN 1 — landing page
+         ============================================================ -->
+    <section class="screen is-active" id="screen-1">
+      <div class="hero">
+        <div class="pill">2,847 WAITING IN LINE</div>
+        <h1>Confess.<br>Get judged.<br>Get slapped.</h1>
+        <p class="sub">You get one slap for not being able to figure out what this does.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-label">Confession #4,291</div>
+          <p class="card-quote">"I ate my colleague's lunch from the office fridge."</p>
+          <div class="verdict verdict--slap">Slap <span class="emoji">👋</span></div>
+          <p class="card-roast">That wasn't lunch, that was someone's reason to survive the 3pm meeting. Somewhere a grown adult is doing the saddest detective work of their life.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Confession #4,287</div>
+          <p class="card-quote">"I lied to my girlfriend about where I was."</p>
+          <div class="verdict verdict--double">Double Slap <span class="emoji">👋👋</span></div>
+          <p class="card-roast">One from me. One she's saving up for when she finds out — and she will. You're not a mastermind, you're a man who said 'nothing, just tired' three times in a row.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Confession #4,281</div>
+          <p class="card-quote">"I smoked a cigarette when I swore I wouldn't."</p>
+          <div class="verdict verdict--pat">Pat <span class="emoji">🫳</span></div>
+          <p class="card-roast">You already slapped yourself with every drag. The guilt is doing my job for me. Drink water, touch grass, don't make me write a sequel tomorrow.</p>
+        </article>
+      </div>
+
+      <div class="waitlist">
+        <h2>Join the waitlist</h2>
+        <p class="waitlist-sub">First 1,000 get early access. Don't be a coward.</p>
+        <form class="waitlist-form" id="waitlist-form" novalidate>
+          <input type="email" class="waitlist-input" id="waitlist-email" placeholder="your@email.com" required>
+          <button type="submit" class="waitlist-button" id="waitlist-button">Get slapped early →</button>
+        </form>
+        <p class="waitlist-error" id="waitlist-error" hidden>Something broke. Try again.</p>
+        <p class="waitlist-fine" id="waitlist-fine">No spam. Just occasional verdicts.</p>
+      </div>
     </section>
 
-    <section class="cards">
-      <article class="card">
-        <div class="card-label">Confession #4,291</div>
-        <p class="card-quote">"I ate my colleague's lunch from the office fridge."</p>
-        <div class="verdict verdict--slap">Slap <span class="emoji">👋</span></div>
-        <p class="card-roast">That wasn't lunch, that was someone's reason to survive the 3pm meeting. Somewhere a grown adult is doing the saddest detective work of their life.</p>
-      </article>
+    <!-- ============================================================
+         SCREEN 2 — confession input
+         ============================================================ -->
+    <section class="screen" id="screen-2">
+      <div class="confess">
+        <h2>So. What did you do?</h2>
+        <p class="confess-sub">Tell us the sin. We'll decide your fate.</p>
 
-      <article class="card">
-        <div class="card-label">Confession #4,287</div>
-        <p class="card-quote">"I lied to my girlfriend about where I was."</p>
-        <div class="verdict verdict--double">Double Slap <span class="emoji">👋👋</span></div>
-        <p class="card-roast">One from me. One she's saving up for when she finds out — and she will. You're not a mastermind, you're a man who said 'nothing, just tired' three times in a row.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-label">Confession #4,281</div>
-        <p class="card-quote">"I smoked a cigarette when I swore I wouldn't."</p>
-        <div class="verdict verdict--pat">Pat <span class="emoji">🫳</span></div>
-        <p class="card-roast">You already slapped yourself with every drag. The guilt is doing my job for me. Drink water, touch grass, don't make me write a sequel tomorrow.</p>
-      </article>
+        <form class="confess-form" id="confess-form" novalidate>
+          <textarea
+            class="confess-textarea"
+            id="confess-text"
+            placeholder="I ate my colleague's lunch from the office fridge..."
+            maxlength="500"
+            required
+          ></textarea>
+          <div class="confess-counter" id="confess-counter">0 / 500</div>
+          <button type="submit" class="confess-button" id="confess-button">Get my verdict →</button>
+          <p class="confess-fine">The jury is listening.</p>
+          <p class="confess-error" id="confess-error" hidden></p>
+          <p class="confess-dots" id="confess-dots"></p>
+        </form>
+      </div>
     </section>
 
-    <section class="waitlist">
-      <h2>Join the waitlist</h2>
-      <p class="waitlist-sub">First 1,000 get early access. Don't be a coward.</p>
-      <form class="waitlist-form" id="waitlist-form" novalidate>
-        <input type="email" class="waitlist-input" id="waitlist-email" placeholder="your@email.com" required>
-        <button type="submit" class="waitlist-button" id="waitlist-button">Get slapped early →</button>
-      </form>
-      <p class="waitlist-error" id="waitlist-error" hidden>Something broke. Try again.</p>
-      <p class="waitlist-fine" id="waitlist-fine">No spam. Just occasional verdicts.</p>
+    <!-- ============================================================
+         SCREEN 3 — verdict display
+         ============================================================ -->
+    <section class="screen" id="screen-3">
+      <div class="verdict-display">
+        <div class="verdict-big" id="verdict-big"></div>
+        <p class="verdict-roast" id="verdict-roast"></p>
 
-      <div class="waitlist-success" id="waitlist-success" hidden>
-        <div class="verdict-success">Verdict: You're In <span class="emoji">👋</span></div>
-        <p class="success-message">Check your email. Don't make me slap you twice.</p>
+        <div class="verdict-actions">
+          <button type="button" class="btn-primary" id="share-button">Share this verdict</button>
+          <button type="button" class="btn-secondary" id="again-button">Confess again →</button>
+        </div>
+        <p class="share-toast" id="share-toast"></p>
       </div>
     </section>
 
@@ -383,30 +632,36 @@
 
   <script>
     (function () {
-      var form = document.getElementById('waitlist-form');
-      var input = document.getElementById('waitlist-email');
-      var button = document.getElementById('waitlist-button');
-      var errorEl = document.getElementById('waitlist-error');
-      var fineEl = document.getElementById('waitlist-fine');
-      var successEl = document.getElementById('waitlist-success');
+      // ---------- Screen switching ----------
+      function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(function (s) {
+          s.classList.remove('is-active');
+        });
+        document.getElementById(id).classList.add('is-active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
 
+      // ---------- Screen 1: waitlist form ----------
+      var waitForm = document.getElementById('waitlist-form');
+      var waitInput = document.getElementById('waitlist-email');
+      var waitButton = document.getElementById('waitlist-button');
+      var waitError = document.getElementById('waitlist-error');
       var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      form.addEventListener('submit', async function (e) {
+      waitForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        errorEl.hidden = true;
+        waitError.hidden = true;
 
-        var email = input.value.trim();
-
+        var email = waitInput.value.trim();
         if (!emailPattern.test(email)) {
-          errorEl.textContent = "That doesn't look like an email.";
-          errorEl.hidden = false;
+          waitError.textContent = "That doesn't look like an email.";
+          waitError.hidden = false;
           return;
         }
 
-        var originalText = button.textContent;
-        button.disabled = true;
-        button.textContent = 'judging...';
+        var originalText = waitButton.textContent;
+        waitButton.disabled = true;
+        waitButton.textContent = 'judging...';
 
         try {
           var response = await fetch('https://formspree.io/f/maqalvrq', {
@@ -420,16 +675,180 @@
 
           if (!response.ok) throw new Error('submission failed');
 
-          form.hidden = true;
-          fineEl.hidden = true;
-          successEl.hidden = false;
+          try { localStorage.setItem('slapped:joined', '1'); } catch (e) {}
+
+          showScreen('screen-2');
+          document.getElementById('confess-text').focus();
         } catch (err) {
-          errorEl.textContent = 'Something broke. Try again.';
-          errorEl.hidden = false;
-          button.disabled = false;
-          button.textContent = originalText;
+          waitError.textContent = 'Something broke. Try again.';
+          waitError.hidden = false;
+        } finally {
+          waitButton.disabled = false;
+          waitButton.textContent = originalText;
         }
       });
+
+      // ---------- Screen 2: confession form ----------
+      var confessForm = document.getElementById('confess-form');
+      var confessText = document.getElementById('confess-text');
+      var confessButton = document.getElementById('confess-button');
+      var confessCounter = document.getElementById('confess-counter');
+      var confessError = document.getElementById('confess-error');
+      var confessDots = document.getElementById('confess-dots');
+
+      confessText.addEventListener('input', function () {
+        var len = confessText.value.length;
+        confessCounter.textContent = len + ' / 500';
+        confessCounter.classList.toggle('is-over', len > 500);
+      });
+
+      var dotsTimer = null;
+      var dotsStart = null;
+
+      function startDots() {
+        stopDots();
+        dotsStart = setTimeout(function () {
+          var n = 1;
+          dotsTimer = setInterval(function () {
+            confessDots.textContent = '.'.repeat(n);
+            n = n === 3 ? 1 : n + 1;
+          }, 300);
+        }, 2000);
+      }
+
+      function stopDots() {
+        if (dotsStart) { clearTimeout(dotsStart); dotsStart = null; }
+        if (dotsTimer) { clearInterval(dotsTimer); dotsTimer = null; }
+        confessDots.textContent = '';
+      }
+
+      confessForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        confessError.hidden = true;
+        var text = confessText.value.trim();
+
+        if (text.length < 10) {
+          confessError.textContent = "Give us more to work with. At least 10 characters.";
+          confessError.hidden = false;
+          return;
+        }
+        if (text.length > 500) {
+          confessError.textContent = "Too long. 500 characters max.";
+          confessError.hidden = false;
+          return;
+        }
+
+        var originalText = confessButton.textContent;
+        confessButton.disabled = true;
+        confessButton.textContent = 'judging...';
+        startDots();
+
+        try {
+          var response = await fetch('/api/judge', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ confession: text })
+          });
+
+          var data = await response.json();
+
+          if (!response.ok || data.error) {
+            throw new Error(data.error || 'judge failed');
+          }
+
+          renderVerdict(data.verdict, data.roast);
+          showScreen('screen-3');
+        } catch (err) {
+          confessError.textContent = 'Something broke. The judge is confused. Try again.';
+          confessError.hidden = false;
+        } finally {
+          confessButton.disabled = false;
+          confessButton.textContent = originalText;
+          stopDots();
+        }
+      });
+
+      // ---------- Screen 3: verdict rendering ----------
+      var VERDICT_CLASSES = {
+        'PAT': 'verdict-big--pat',
+        'LIGHT SLAP': 'verdict-big--light-slap',
+        'SLAP': 'verdict-big--slap',
+        'DOUBLE SLAP': 'verdict-big--double-slap',
+        'WALL OF SLAPS': 'verdict-big--wall-of-slaps',
+        'CARE': 'verdict-big--care'
+      };
+
+      var SLAP_VERDICTS = { 'SLAP': 1, 'LIGHT SLAP': 1, 'DOUBLE SLAP': 1, 'WALL OF SLAPS': 1 };
+      var slapSound = new Audio('/slap.mp3');
+      slapSound.volume = 0.7;
+      slapSound.preload = 'auto';
+
+      var verdictBig = document.getElementById('verdict-big');
+      var verdictRoast = document.getElementById('verdict-roast');
+      var shareButton = document.getElementById('share-button');
+      var againButton = document.getElementById('again-button');
+      var shareToast = document.getElementById('share-toast');
+
+      var currentVerdict = '';
+      var currentRoast = '';
+
+      function renderVerdict(verdict, roast) {
+        currentVerdict = verdict;
+        currentRoast = roast;
+
+        var normalized = (verdict || '').toUpperCase();
+        var cls = VERDICT_CLASSES[normalized] || 'verdict-big--slap';
+
+        verdictBig.className = 'verdict-big ' + cls;
+        verdictBig.textContent = normalized;
+        verdictRoast.textContent = roast;
+        shareToast.textContent = '';
+
+        if (SLAP_VERDICTS[normalized]) {
+          try {
+            slapSound.currentTime = 0;
+            slapSound.play().catch(function () {});
+          } catch (e) {}
+        }
+      }
+
+      shareButton.addEventListener('click', async function () {
+        var url = window.location.origin;
+        var text = 'My verdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Slapped', text: text, url: url });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        try {
+          await navigator.clipboard.writeText(text);
+          shareToast.textContent = 'Copied to clipboard.';
+          setTimeout(function () { shareToast.textContent = ''; }, 2000);
+        } catch (err) {
+          shareToast.textContent = 'Copy failed. Select and copy manually.';
+        }
+      });
+
+      againButton.addEventListener('click', function () {
+        confessText.value = '';
+        confessCounter.textContent = '0 / 500';
+        confessCounter.classList.remove('is-over');
+        confessError.hidden = true;
+        showScreen('screen-2');
+        confessText.focus();
+      });
+
+      // ---------- On load: skip email gate for returning users ----------
+      try {
+        if (localStorage.getItem('slapped:joined') === '1') {
+          showScreen('screen-2');
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
