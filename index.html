@@ -757,7 +757,7 @@
             throw new Error(data.error || 'judge failed');
           }
 
-          renderVerdict(data.verdict, data.roast);
+          renderVerdict(data.verdict, data.roast, text);
           showScreen('screen-3');
         } catch (err) {
           confessError.textContent = 'Something broke. The judge is confused. Try again.';
@@ -793,10 +793,12 @@
 
       var currentVerdict = '';
       var currentRoast = '';
+      var currentConfession = '';
 
-      function renderVerdict(verdict, roast) {
+      function renderVerdict(verdict, roast, confession) {
         currentVerdict = verdict;
         currentRoast = roast;
+        currentConfession = confession;
 
         var normalized = (verdict || '').toUpperCase();
         var cls = VERDICT_CLASSES[normalized] || 'verdict-big--slap';
@@ -816,7 +818,7 @@
 
       function buildShareText() {
         var url = window.location.origin;
-        return 'My verdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
+        return 'I confessed: "' + currentConfession + '"\n\nVerdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
       }
 
       whatsappButton.addEventListener('click', function () {
