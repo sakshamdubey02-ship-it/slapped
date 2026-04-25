@@ -607,7 +607,8 @@
         <p class="verdict-roast" id="verdict-roast"></p>
 
         <div class="verdict-actions">
-          <button type="button" class="btn-primary" id="share-button">Share this verdict</button>
+          <button type="button" class="btn-primary" id="whatsapp-button">Send on WhatsApp</button>
+          <button type="button" class="btn-secondary" id="copy-button">Copy text</button>
           <button type="button" class="btn-secondary" id="again-button">Confess again →</button>
         </div>
         <p class="share-toast" id="share-toast"></p>
@@ -785,7 +786,8 @@
 
       var verdictBig = document.getElementById('verdict-big');
       var verdictRoast = document.getElementById('verdict-roast');
-      var shareButton = document.getElementById('share-button');
+      var whatsappButton = document.getElementById('whatsapp-button');
+      var copyButton = document.getElementById('copy-button');
       var againButton = document.getElementById('again-button');
       var shareToast = document.getElementById('share-toast');
 
@@ -812,22 +814,20 @@
         }
       }
 
-      shareButton.addEventListener('click', async function () {
+      function buildShareText() {
         var url = window.location.origin;
-        var text = 'My verdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
+        return 'My verdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
+      }
 
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: 'Slapped', text: text });
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
-        }
+      whatsappButton.addEventListener('click', function () {
+        var waUrl = 'https://wa.me/?text=' + encodeURIComponent(buildShareText());
+        window.open(waUrl, '_blank', 'noopener');
+      });
 
+      copyButton.addEventListener('click', async function () {
         try {
-          await navigator.clipboard.writeText(text);
-          shareToast.textContent = 'Copied to clipboard.';
+          await navigator.clipboard.writeText(buildShareText());
+          shareToast.textContent = 'Copied. Paste it anywhere.';
           setTimeout(function () { shareToast.textContent = ''; }, 2000);
         } catch (err) {
           shareToast.textContent = 'Copy failed. Select and copy manually.';
