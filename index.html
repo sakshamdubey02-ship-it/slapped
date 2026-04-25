@@ -818,7 +818,7 @@
 
         if (navigator.share) {
           try {
-            await navigator.share({ title: 'Slapped', text: text, url: url });
+            await navigator.share({ title: 'Slapped', text: text });
             return;
           } catch (err) {
             if (err && err.name === 'AbortError') return;
