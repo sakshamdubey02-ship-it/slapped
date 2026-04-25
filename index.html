@@ -608,6 +608,7 @@
 
         <div class="verdict-actions">
           <button type="button" class="btn-primary" id="whatsapp-button">Send on WhatsApp</button>
+          <button type="button" class="btn-secondary" id="twitter-button">Share on X</button>
           <button type="button" class="btn-secondary" id="copy-button">Copy text</button>
           <button type="button" class="btn-secondary" id="again-button">Confess again →</button>
         </div>
@@ -787,6 +788,7 @@
       var verdictBig = document.getElementById('verdict-big');
       var verdictRoast = document.getElementById('verdict-roast');
       var whatsappButton = document.getElementById('whatsapp-button');
+      var twitterButton = document.getElementById('twitter-button');
       var copyButton = document.getElementById('copy-button');
       var againButton = document.getElementById('again-button');
       var shareToast = document.getElementById('share-toast');
@@ -821,9 +823,19 @@
         return 'I confessed: "' + currentConfession + '"\n\nVerdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\nGet yours at ' + url;
       }
 
+      function buildTweetText() {
+        var url = window.location.origin;
+        return 'Verdict: ' + currentVerdict + '\n\n' + currentRoast + '\n\n' + url;
+      }
+
       whatsappButton.addEventListener('click', function () {
         var waUrl = 'https://wa.me/?text=' + encodeURIComponent(buildShareText());
         window.open(waUrl, '_blank', 'noopener');
+      });
+
+      twitterButton.addEventListener('click', function () {
+        var xUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(buildTweetText());
+        window.open(xUrl, '_blank', 'noopener');
       });
 
       copyButton.addEventListener('click', async function () {
